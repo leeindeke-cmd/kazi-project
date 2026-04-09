@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>KAZI Marketplace</title>
+    <style>
+        body{
+            font-family: Arial;
+            background:#f4f4f4;
+            padding:40px;
+        }
+
+        .container{
+            width:400px;
+            margin:auto;
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+        }
+
+        input, textarea, button{
+            width:100%;
+            padding:10px;
+            margin-top:10px;
+        }
+
+        button{
+            background:#28a745;
+            color:white;
+            border:none;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#218838;
+        }
+
+        h2{
+            text-align:center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Add Product</h2>
+
+<form id="productForm">
+
+<input type="text" id="name" placeholder="Product Name" required>
+
+<input type="number" id="price" placeholder="Price" required>
+
+<textarea id="description" placeholder="Description"></textarea>
+
+<input type="text" id="seller" placeholder="Seller Name">
+
+<button type="submit">Add Product</button>
+
+</form>
+
+</div>
+
+<script>
+
+const form = document.getElementById("productForm");
+
+form.addEventListener("submit", async function(e){
+
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const price = document.getElementById("price").value;
+    const description = document.getElementById("description").value;
+    const seller = document.getElementById("seller").value;
+
+    const response = await fetch("/api/products",{
+
+        method:"POST",
+
+        headers:{
+            "Content-Type":"application/json"
+        },
+
+        body:JSON.stringify({
+            name,
+            price,
+            description,
+            seller
+        })
+
+    });
+
+    if(response.ok){
+
+        alert("Product added successfully!");
+
+        form.reset();
+
+    }else{
+
+        alert("Error adding product");
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
