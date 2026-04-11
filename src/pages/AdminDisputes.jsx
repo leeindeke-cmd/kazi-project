@@ -1,13 +1,15 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 
+const API = import.meta.env.VITE_API_URL; // ✅ ADDED
+
 function AdminDisputes() {
   const [orders, setOrders] = useState([]);
 
   const fetchDisputes = async () => {
     try {
       const res = await axios.get(
-        "http://localhost:5000/api/payment/admin/disputes"
+        `${API}/api/payment/admin/disputes` // ✅ FIXED
       );
 
       setOrders(res.data);
@@ -25,7 +27,7 @@ function AdminDisputes() {
   const resolveRelease = async (id) => {
     try {
       await axios.post(
-        `http://localhost:5000/api/payment/admin/resolve/release/${id}`
+        `${API}/api/payment/admin/resolve/release/${id}` // ✅ FIXED
       );
 
       alert("✅ Seller paid");
@@ -40,7 +42,7 @@ function AdminDisputes() {
   const resolveRefund = async (id) => {
     try {
       await axios.post(
-        `http://localhost:5000/api/payment/admin/resolve/refund/${id}`
+        `${API}/api/payment/admin/resolve/refund/${id}` // ✅ FIXED
       );
 
       alert("💸 Buyer refunded");

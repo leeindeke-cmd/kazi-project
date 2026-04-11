@@ -2,6 +2,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
+const API = import.meta.env.VITE_API_URL;
+
 function Register() {
   const navigate = useNavigate();
 
@@ -23,13 +25,17 @@ function Register() {
     try {
       const formData = new FormData();
 
+      // ✅ Append text fields
       Object.keys(form).forEach(key => {
         formData.append(key, form[key]);
       });
 
-      if (image) formData.append("image", image);
+      // ✅ Append image
+      if (image) {
+        formData.append("image", image);
+      }
 
-      const res = await fetch("http://localhost:5000/api/auth/register", {
+      const res = await fetch(`${API}/api/auth/register`, {
         method: "POST",
         body: formData
       });
@@ -38,7 +44,7 @@ function Register() {
       console.log("REGISTER RESPONSE:", data);
 
       if (res.ok) {
-        alert("Registration successful!");
+        alert("✅ Registration successful!");
         navigate("/login");
       } else {
         alert(data.message || "Registration failed");
@@ -46,7 +52,7 @@ function Register() {
 
     } catch (err) {
       console.log("REGISTER ERROR:", err);
-      alert("Cannot connect to server. Is backend running?");
+      alert("❌ Cannot connect to server.");
     }
   };
 
@@ -58,6 +64,7 @@ function Register() {
       <input name="email" placeholder="Email" onChange={handleChange} required />
       <input name="password" type="password" placeholder="Password" onChange={handleChange} required />
 
+      {/* ✅ PROFILE IMAGE */}
       <input type="file" onChange={(e) => setImage(e.target.files[0])} />
 
       <button style={styles.button}>Register</button>

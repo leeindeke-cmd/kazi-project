@@ -1,13 +1,15 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 
+const API = import.meta.env.VITE_API_URL;
+
 function Dashboard() {
   const [orders, setOrders] = useState([]);
 
   const fetchOrders = async () => {
     try {
       const res = await axios.get(
-        "http://localhost:5000/api/payment/my-orders",
+        `${API}/api/payment/my-orders`,
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`

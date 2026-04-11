@@ -2,6 +2,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
+const API = import.meta.env.VITE_API_URL;
+
 function Login({ setUser }) {
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
@@ -11,7 +13,7 @@ function Login({ setUser }) {
     e.preventDefault();
 
     try {
-      const res = await fetch("http://localhost:5000/api/auth/login", {
+      const res = await fetch(`${API}/api/auth/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -26,10 +28,13 @@ function Login({ setUser }) {
       console.log("LOGIN RESPONSE:", data);
 
       if (res.ok) {
+        // ✅ SAVE USER + TOKEN
         localStorage.setItem("user", JSON.stringify(data.user));
         localStorage.setItem("token", data.token);
 
         setUser(data.user);
+
+        alert("✅ Login successful!");
         navigate("/");
       } else {
         alert(data.message || "Login failed");
@@ -37,7 +42,7 @@ function Login({ setUser }) {
 
     } catch (err) {
       console.log("LOGIN ERROR:", err);
-      alert("Cannot connect to server. Is backend running?");
+      alert("❌ Cannot connect to server.");
     }
   };
 

@@ -2,6 +2,8 @@ import { useEffect, useState, useRef } from "react";
 import { useParams } from "react-router-dom";
 import { socket } from "../socket";
 
+const API = import.meta.env.VITE_API_URL; // ✅ ADDED
+
 function Chat() {
   const { id } = useParams();
   const token = localStorage.getItem("token");
@@ -16,7 +18,7 @@ function Chat() {
 
   // LOAD CHAT
   useEffect(() => {
-    fetch(`http://localhost:5000/api/chat/${id}`, {
+    fetch(`${API}/api/chat/${id}`, { // ✅ FIXED
       headers: { Authorization: `Bearer ${token}` }
     })
       .then(res => res.json())
@@ -28,7 +30,7 @@ function Chat() {
         console.log("Receiver:", data.users?.find(u => u._id !== user._id));
 
         // MARK AS SEEN
-        fetch("http://localhost:5000/api/chat/seen", {
+        fetch(`${API}/api/chat/seen`, { // ✅ FIXED
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -66,14 +68,13 @@ function Chat() {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
 
-  // ✅ FIXED USER MATCH
- const otherUser = users.find(u => u._id !== user._id);
+  const otherUser = users.find(u => u._id !== user._id);
 
   // SEND MESSAGE
   const sendMessage = async () => {
     if (!text.trim()) return;
 
-    const res = await fetch("http://localhost:5000/api/chat/message", {
+    const res = await fetch(`${API}/api/chat/message`, { // ✅ FIXED
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -134,7 +135,6 @@ function Chat() {
               }}>
                 <p>{m.text}</p>
 
-                {/* ✅ TIME + TICKS */}
                 <div style={styles.time}>
                   {new Date(m.createdAt).toLocaleTimeString([], {
                     hour: "2-digit",

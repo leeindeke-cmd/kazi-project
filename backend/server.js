@@ -24,8 +24,19 @@ const io = new Server(server, {
 });
 
 // ================= MIDDLEWARE =================
+const allowedOrigins = [
+  "http://localhost:5173",
+  process.env.FRONTEND_URL
+];
+
 app.use(cors({
-  origin: process.env.FRONTEND_URL,
+  origin: function (origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error("CORS not allowed"));
+    }
+  },
   credentials: true
 }));
 
@@ -48,7 +59,7 @@ app.use("/api/payment", paymentRoutes);
 mongoose
   .connect(process.env.MONGO_URI)
   .then(() => console.log("MongoDB connected"))
-  .catch((err) => console.log(err));
+  .catch((err) => console.log("❌ DB ERROR:", err));
 
 // ================= SOCKET =================
 let onlineUsers = [];
