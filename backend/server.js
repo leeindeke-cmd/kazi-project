@@ -18,7 +18,10 @@ const server = http.createServer(app);
 // ================= SOCKET.IO =================
 const io = new Server(server, {
   cors: {
-    origin: process.env.FRONTEND_URL,
+    origin: [
+      "http://localhost:5173",
+      process.env.FRONTEND_URL
+    ],
     methods: ["GET", "POST"]
   }
 });
